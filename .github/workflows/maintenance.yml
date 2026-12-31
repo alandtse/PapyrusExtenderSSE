@@ -4,6 +4,7 @@ on: push
 
 jobs:
   maintenance:
+    if: github.repository_owner == 'powerof3'
     runs-on: ubuntu-latest
 
     steps:

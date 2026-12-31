@@ -1,2 +1,33 @@
-# The repository currently defines no pre-commit hooks.
-repos: []
+# Formatting and the CMake file lists are handled by pre-commit.ci on the fork
+# (maintenance.yml is gated to upstream).
+ci:
+  autofix_commit_msg: "style: auto fixes from pre-commit hooks"
+  autoupdate_commit_msg: "ci: pre-commit autoupdate"
+  autoupdate_schedule: monthly
+
+exclude: ^(extern|cmake/ports|licenses)/
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-added-large-files
+
+  # clang-format 16 matches upstream's formatting; a newer version reformats
+  # shared code and makes upstream syncs conflict.
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v16.0.6
+    hooks:
+      - id: clang-format
+        args: [--style=file]
+        files: \.(h|cpp)$
+
+  - repo: local
+    hooks:
+      - id: projectgen
+        name: Regenerate CMake file lists
+        entry: python ProjectGen.py
+        language: python
+        pass_filenames: false
+        files: ^(src|include)/.*\.(h|hpp|hxx|c|cpp|cxx)$
