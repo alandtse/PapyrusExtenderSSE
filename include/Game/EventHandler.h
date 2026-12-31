@@ -93,7 +93,7 @@ namespace Event
 		template <class T>
 		static void register_story_event()
 		{
-			T::GetEventSource()->AddEventSink<typename T::Event>(GetSingleton());
+			T::GetEventSource()->template AddEventSink<typename T::Event>(GetSingleton());
 			REX::INFO("Registered {} handler"sv, typeid(T::Event).name());
 		}
 	};

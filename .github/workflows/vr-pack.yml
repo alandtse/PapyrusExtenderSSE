@@ -80,6 +80,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path staging | Out-Null
           Copy-Item buildvr/Release/po3_PapyrusExtender.dll staging/
           Copy-Item buildvr/Release/po3_PapyrusExtender.pdb staging/
+          Copy-Item -Recurse buildvr/Docs staging/
 
       - name: Upload binaries
         uses: actions/upload-artifact@v4
@@ -149,6 +150,7 @@ jobs:
           # straight into a Skyrim install or Vortex/NMM's data folder with no digging.
           mkdir -p package/Data/SKSE/Plugins
           cp bin/po3_PapyrusExtender.dll bin/po3_PapyrusExtender.pdb package/Data/SKSE/Plugins/
+          cp -r bin/Docs package/Data/
           sudo apt-get update && sudo apt-get install -y p7zip-full
           7z a -t7z -mx=9 "${archive_name}.7z" ./package/Data
           echo "archive=${archive_name}.7z" >> "$GITHUB_OUTPUT"

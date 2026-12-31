@@ -259,6 +259,15 @@ if (MSVC)
 	)
 endif ()
 
+include(FetchContent)
+FetchContent_Declare(EmbedLicenses GIT_REPOSITORY https://github.com/alandtse/embed-licenses.git GIT_TAG v0.2.0)
+FetchContent_MakeAvailable(EmbedLicenses)
+set(bundled licenses/* "${CommonLibPath}")
+if(EXISTS "${CommonLibPath}/extern/openvr")
+	list(APPEND bundled "${CommonLibPath}/extern/openvr")
+endif()
+target_embed_licenses(${PROJECT_NAME} BUNDLED ${bundled} EXCLUDE boost-cmake boost-uninstall)
+
 # ---- Post build ----
 
 if (COPY_BUILD)
